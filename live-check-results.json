@@ -1,0 +1,183 @@
+{
+  "network": "studionet",
+  "chainId": 61999,
+  "version": "domainproof-1",
+  "contract": "0xf6D27121478F36Ca1E5723EAd6B4d149f3066FE8",
+  "explorer": "https://explorer-studio.genlayer.com/address/0xf6D27121478F36Ca1E5723EAd6B4d149f3066FE8",
+  "domain": "isnoop4.github.io",
+  "wallet": "0xfD7d408f5Cc0A4d507bDc41c48B4A00A8C9Fc399",
+  "token": "genlayer-proof-domainproof-1",
+  "proofPath": "/genlayer-domainproof/proof.txt",
+  "mismatchPath": "/genlayer-domainproof/index.html",
+  "missingPath": "/genlayer-domainproof/does-not-exist.txt",
+  "startedAt": "2026-12-07T23:04:46.902Z",
+  "resumed": false,
+  "accounts": {
+    "caller": "0xA1336443A0Dbb636321218F3Ae64c1e124e45598"
+  },
+  "transactions": {
+    "register": {
+      "tx": "0x1f749544509bb6ca16868dcea5fda56776b0514886d518403ba98e113c00c53f",
+      "status": "FINALIZED",
+      "consensus": "MAJORITY_AGREE",
+      "execution": "FINISHED_WITH_RETURN",
+      "to_address": "0xf6D27121478F36Ca1E5723EAd6B4d149f3066FE8",
+      "feeSource": "simulated",
+      "simulationRefused": false,
+      "contract": "0xf6D27121478F36Ca1E5723EAd6B4d149f3066FE8"
+    },
+    "verify proof file": {
+      "tx": "0xb71bf47ba340ee233c82ff05cbf696688c3bfeb8c9fe4727b7eab7f71f3d4d2c",
+      "status": "FINALIZED",
+      "consensus": "MAJORITY_AGREE",
+      "execution": "FINISHED_WITH_RETURN",
+      "to_address": "0xf6D27121478F36Ca1E5723EAd6B4d149f3066FE8",
+      "feeSource": "simulated",
+      "simulationRefused": false,
+      "contract": "0xf6D27121478F36Ca1E5723EAd6B4d149f3066FE8"
+    },
+    "verify existing file without markers": {
+      "tx": "0xe0b1d069ba68b746e6051717c5c4484b37636ea40a74ebbc2da221141ee7aa9c",
+      "status": "FINALIZED",
+      "consensus": "MAJORITY_AGREE",
+      "execution": "FINISHED_WITH_RETURN",
+      "to_address": "0xf6D27121478F36Ca1E5723EAd6B4d149f3066FE8",
+      "feeSource": "simulated",
+      "simulationRefused": false,
+      "contract": "0xf6D27121478F36Ca1E5723EAd6B4d149f3066FE8"
+    },
+    "verify nonexistent path": {
+      "tx": "0x433eb2664deddd3cacf09e23a13d57e2feac5425977a312903785159cfe31a8c",
+      "status": "FINALIZED",
+      "consensus": "MAJORITY_AGREE",
+      "execution": "FINISHED_WITH_RETURN",
+      "to_address": "0xf6D27121478F36Ca1E5723EAd6B4d149f3066FE8",
+      "feeSource": "simulated",
+      "simulationRefused": false,
+      "contract": "0xf6D27121478F36Ca1E5723EAd6B4d149f3066FE8"
+    }
+  },
+  "checks": [
+    {
+      "name": "register the domain with its wallet and token",
+      "expect": "get_binding() returns the registered domain, wallet and token",
+      "contract": "0xf6D27121478F36Ca1E5723EAd6B4d149f3066FE8",
+      "binding": {
+        "domain": "isnoop4.github.io",
+        "wallet": "0xfd7d408f5cc0a4d507bdc41c48b4a00a8c9fc399",
+        "token": "genlayer-proof-domainproof-1",
+        "registered_at": 1796684706
+      },
+      "pass": true
+    },
+    {
+      "name": "verify the published proof file",
+      "expect": "VERIFIED: the file contains the wallet address and the token; recompute_verdict() agrees",
+      "contract": "0xf6D27121478F36Ca1E5723EAd6B4d149f3066FE8",
+      "verificationId": 1,
+      "record": {
+        "id": 1,
+        "domain": "isnoop4.github.io",
+        "wallet": "0xfd7d408f5cc0a4d507bdc41c48b4a00a8c9fc399",
+        "verdict": "VERIFIED",
+        "proof_path": "/genlayer-domainproof/proof.txt",
+        "body_hash": "9dc70e02f1b1b3befb067bce58d88c15ba1124f497a681aa58acdd14b97d04be",
+        "status": 200,
+        "contains_address": true,
+        "contains_token": true,
+        "verified_at": 1796684765
+      },
+      "recomputed": "VERIFIED",
+      "pass": true
+    },
+    {
+      "name": "verify a published file that holds neither the wallet nor the token",
+      "expect": "MISMATCH: the file exists (status 200) but contains neither marker; recompute_verdict() agrees",
+      "contract": "0xf6D27121478F36Ca1E5723EAd6B4d149f3066FE8",
+      "verificationId": 2,
+      "record": {
+        "id": 2,
+        "domain": "isnoop4.github.io",
+        "wallet": "0xfd7d408f5cc0a4d507bdc41c48b4a00a8c9fc399",
+        "verdict": "MISMATCH",
+        "proof_path": "/genlayer-domainproof/index.html",
+        "body_hash": "4b43eab35541fe10897e84354bc9e8d56cbdd40d44f81347bef605f560918253",
+        "status": 200,
+        "contains_address": false,
+        "contains_token": false,
+        "verified_at": 1796684828
+      },
+      "recomputed": "MISMATCH",
+      "pass": true
+    },
+    {
+      "name": "verify a path that does not exist",
+      "expect": "NOT_FOUND: the fetch answers 404; recompute_verdict() agrees",
+      "contract": "0xf6D27121478F36Ca1E5723EAd6B4d149f3066FE8",
+      "verificationId": 3,
+      "record": {
+        "id": 3,
+        "domain": "isnoop4.github.io",
+        "wallet": "0xfd7d408f5cc0a4d507bdc41c48b4a00a8c9fc399",
+        "verdict": "NOT_FOUND",
+        "proof_path": "/genlayer-domainproof/does-not-exist.txt",
+        "body_hash": "b620507312c5e97566a3c6cfaf99144fefc18a0da7d941401dfa0f5f58fb0368",
+        "status": 404,
+        "contains_address": false,
+        "contains_token": false,
+        "verified_at": 1796684892
+      },
+      "recomputed": "NOT_FOUND",
+      "pass": true
+    },
+    {
+      "name": "read back all three verification records",
+      "expect": "list_verifications() returns VERIFIED, MISMATCH and NOT_FOUND, newest first",
+      "contract": "0xf6D27121478F36Ca1E5723EAd6B4d149f3066FE8",
+      "list": [
+        {
+          "id": 3,
+          "domain": "isnoop4.github.io",
+          "wallet": "0xfd7d408f5cc0a4d507bdc41c48b4a00a8c9fc399",
+          "verdict": "NOT_FOUND",
+          "proof_path": "/genlayer-domainproof/does-not-exist.txt",
+          "body_hash": "b620507312c5e97566a3c6cfaf99144fefc18a0da7d941401dfa0f5f58fb0368",
+          "status": 404,
+          "contains_address": false,
+          "contains_token": false,
+          "verified_at": 1796684892
+        },
+        {
+          "id": 2,
+          "domain": "isnoop4.github.io",
+          "wallet": "0xfd7d408f5cc0a4d507bdc41c48b4a00a8c9fc399",
+          "verdict": "MISMATCH",
+          "proof_path": "/genlayer-domainproof/index.html",
+          "body_hash": "4b43eab35541fe10897e84354bc9e8d56cbdd40d44f81347bef605f560918253",
+          "status": 200,
+          "contains_address": false,
+          "contains_token": false,
+          "verified_at": 1796684828
+        },
+        {
+          "id": 1,
+          "domain": "isnoop4.github.io",
+          "wallet": "0xfd7d408f5cc0a4d507bdc41c48b4a00a8c9fc399",
+          "verdict": "VERIFIED",
+          "proof_path": "/genlayer-domainproof/proof.txt",
+          "body_hash": "9dc70e02f1b1b3befb067bce58d88c15ba1124f497a681aa58acdd14b97d04be",
+          "status": 200,
+          "contains_address": true,
+          "contains_token": true,
+          "verified_at": 1796684765
+        }
+      ],
+      "owner": "0xfd7d408f5cc0a4d507bdc41c48b4a00a8c9fc399",
+      "pass": true
+    }
+  ],
+  "passed": 5,
+  "failed": 0,
+  "finishedAt": "2026-12-07T23:09:10.542Z",
+  "rpcRequests": 65
+}

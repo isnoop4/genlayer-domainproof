@@ -13,10 +13,10 @@ This is a building block, not an app: no frontend, no token, no money moves.
 
 ## Live deployment (studionet, chain 61999)
 
-- **Contract:** TBD (deployed by the coordinator)
-- **Explorer:** TBD
+- **Contract:** 0xF6D27121478F36Ca1E5723EAd6B4d149f3066FE8 ([explorer](https://explorer-studio.genlayer.com/address/0xf6D27121478F36Ca1E5723EAd6B4d149f3066FE8)) — deploy tx `0x50abe24ab24b6aed90423854170c84decc861161e823fb100c55efaf434c963f`, FINALIZED / MAJORITY_AGREE, 2026-12-08
+- **Explorer:** https://explorer-studio.genlayer.com/address/0xf6D27121478F36Ca1E5723EAd6B4d149f3066FE8
 - **Deployer / owner:** `0xfD7d408f5Cc0A4d507bDc41c48B4A00A8C9Fc399`
-- **Live check:** TBD — `deploy/live-check.mjs` (`CONTRACT=0x... node deploy/live-check.mjs`)
+- **Live check:** 5 of 5 checks pass, 4 transactions (2026-12-08, `live-check-results.json`): register the domain, VERIFIED on the published proof file, MISMATCH on a published file without the markers, NOT_FOUND on a nonexistent path, and all three records read back (newest first).
 
 ## How it works
 
